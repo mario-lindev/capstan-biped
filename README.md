@@ -1,16 +1,16 @@
 # CAPSTAN / BIPED
 
-**A concept for a lightweight, dynamically expressive biped driven by cable transmissions.**
+**A lightweight biped design driven by cable transmissions.**
 
-CAPSTAN is a robotics design study with a runnable single-joint simulation. The idea is to keep heavy motors close to the body and route torque to the legs through tensioned cables. The result is a platform concept built around a compelling question: how much responsiveness can a leg retain when its transmission is designed for low reflected inertia and backdrivability?
+CAPSTAN is a robotics design study with a runnable single-joint simulation. The idea is to keep heavy motors close to the body and route torque to the legs through tensioned cables. The result is a project built around a compelling question: how much responsiveness can a leg retain when its transmission is designed for low reflected inertia and backdrivability?
 
-> **Status:** Concept and educational model. No robot, hardware validation, walking controller, CAD, or measured performance is claimed. The numbers are illustrative assumptions, not specifications for a build.
+> **Status:** The repository contains a single-joint simulation. Hardware, a walking controller, CAD, and measured performance are not included. Parameters are illustrative assumptions.
 
 ## The idea
 
 Each leg has hip, knee, and ankle joints. Motors mounted near the torso drive small capstans; paired cable paths transmit force to larger joint pulleys. An encoder at the motor and another at the joint would make it possible to study transmission deflection and detect disagreement. The long-term ambition is a compact biped that can balance, recover from disturbances, and move with an athletic gait.
 
-Designing the joint is the coolest part of the concept: the capstan turns motor rotation into cable motion, while an antagonistic pair of tensioned spans turns that motion into joint torque. Pulley size, pretension, wrap angle, friction, and cable strength all interact. That makes the joint both a mechanical design problem and a controls problem.
+Designing the joint is the coolest part of the project: the capstan turns motor rotation into cable motion, while an antagonistic pair of tensioned spans turns that motion into joint torque. Pulley size, pretension, wrap angle, friction, and cable strength all interact. That makes the joint both a mechanical design problem and a controls problem.
 
 ```text
     motor + encoder                  joint + encoder
@@ -18,7 +18,7 @@ Designing the joint is the coolest part of the concept: the capstan turns motor 
        [capstan] ═════ tensioned cable ══ (pulley) ── leg
           │          opposing return       │
           └────────────────────────────────┘
-             conceptual routing only
+             simplified cable routing
 ```
 
 ## Run the simulation
