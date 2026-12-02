@@ -1,6 +1,6 @@
 # Design notes
 
-## Conceptual architecture
+## Architecture
 
 The proposed robot has two legs with actuated hips, knees, and ankles. A body-mounted motor bank transmits torque through cable routes to the joints. This repository implements **one rotational joint only**; it does not implement that complete architecture. The transmission model represents a simplified opposed pair of spans, not a fully specified cable routing, spool, or pretension mechanism.
 
@@ -10,7 +10,7 @@ Let drive radius be `r_d`, joint radius `r_j`, efficiency `eta`, motor torque `t
 
 For a simplified opposed pair, assume tensions `T0 + dT` and `T0 - dT`. The capstan inequality gives `(T0 + dT) / (T0 - dT) <= exp(mu * theta)`. A chosen per-span tension limit also bounds the tight side. The resulting limit is `2 * r_j * min(T0 * (R - 1)/(R + 1), T_limit - T0)`, with `R = exp(mu * theta)`. This is an idealized engineering bound, not a prediction of real slip or a safety factor. It assumes constant pretension, equal moment arms, and positive tensions. Real cable routing and multiple contact surfaces would need their own analysis.
 
-Default drive and joint radii are 12 and 60 mm, giving a 5:1 reduction. The other defaults are hypothetical, with no experimentally identified parameters.
+Default drive and joint radii are 12 and 60 mm, giving a 5:1 reduction. The other defaults are assumed values, with no experimentally identified parameters.
 
 ## Dynamics and control
 
