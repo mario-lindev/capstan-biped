@@ -2,9 +2,9 @@
 
 **A lightweight biped design driven by cable transmissions.**
 
-CAPSTAN is a robotics design study with a runnable single-joint simulation. The idea is to keep heavy motors close to the body and route torque to the legs through tensioned cables. The result is a project built around a compelling question: how much responsiveness can a leg retain when its transmission is designed for low reflected inertia and backdrivability?
+CAPSTAN is a robotics project with a runnable single-joint simulation. The idea is to keep heavy motors close to the body and route torque to the legs through tensioned cables. The result is a project built around a compelling question: how much responsiveness can a leg retain when its transmission is designed for low reflected inertia and backdrivability?
 
-> **Status:** The repository contains a single-joint simulation. Hardware, a walking controller, CAD, and measured performance are not included. Parameters are illustrative assumptions.
+> **Software status:** This repository contains a single-joint simulation. Hardware documentation, a walking controller, CAD, and measured performance are not yet included. Simulation defaults are assumed values.
 
 ## The idea
 
@@ -27,11 +27,11 @@ Requires Python 3.10+. The model has no runtime dependencies.
 
 ```bash
 python -m pip install .
-capstan-biped --duration 4 --frequency 0.5 --amplitude 0.35 --output trace.csv
+capstan-biped --duration 4 --frequency 0.5 --amplitude 0.35 --output trace.csv --report report.json --sweep 0.25 0.5 1.0
 python -m unittest discover -s tests -v
 ```
 
-The CLI prints transmission ratio, idealized cable torque limit, RMS tracking error, and saturation count. The CSV contains time, target angle, angle, velocity, applied joint torque, and saturation status. All angles are radians and all quantities use SI units.
+The CLI reports transmission ratio, cable torque limit, RMS tracking error, and saturation fraction. Optional JSON reports include all simulation parameters, peak errors, velocity and torque, absolute joint mechanical work, and independent frequency-sweep results. Each sweep run starts from rest. The CSV contains time, target angle, angle, velocity, applied joint torque, and saturation status. All angles are radians and all quantities use SI units.
 
 Without installing, run `PYTHONPATH=src python -m capstan_biped.cli` and `PYTHONPATH=src python -m unittest discover -s tests -v`.
 
@@ -44,6 +44,7 @@ A sinusoidal reference drives a position PD controller. The resulting torque is 
 ## Repository map
 
 - `src/capstan_biped/model.py` — transmission assumptions and joint parameters
+- `src/capstan_biped/analysis.py` — trace metrics and frequency sweeps
 - `src/capstan_biped/sim.py` — deterministic joint dynamics and controller
 - `src/capstan_biped/cli.py` — simulation and CSV export
 - `tests/` — model and simulation checks
