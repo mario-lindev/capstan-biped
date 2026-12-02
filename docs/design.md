@@ -25,3 +25,7 @@ The simulation samples at fixed intervals and advances velocity before position.
 ## What it would take to advance
 
 A credible system model would include geometry, compliant cable dynamics, joint limits, motor current and temperature, sensor noise, and contact. It would require parameter identification and comparison with measurements, then robust controls and safety review. A stable trajectory in this single-joint model says nothing about whether a biped can stand or walk.
+
+## Analysis and reproducibility
+
+The command-line tool exports a CSV trace and an optional versioned JSON report containing model parameters and metrics. Frequency sweeps repeat the same simulation independently at each frequency, starting from rest. RMS and saturation are computed across all samples; peak values are sampled maxima. Absolute mechanical work uses trapezoidal integration of `abs(torque * velocity)` and is not electrical energy consumption. Compare results across time steps before drawing conclusions.
