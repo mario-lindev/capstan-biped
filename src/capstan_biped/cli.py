@@ -6,7 +6,7 @@ from .model import Transmission
 from .sim import simulate
 
 def main():
-    parser = argparse.ArgumentParser(description="Simulate a conceptual capstan-driven joint")
+    parser = argparse.ArgumentParser(description="Simulate a capstan-driven joint")
     parser.add_argument("--duration", type=float, default=4.0, help="duration in seconds")
     parser.add_argument("--dt", type=float, default=0.002, help="time step in seconds")
     parser.add_argument("--amplitude", type=float, default=0.35, help="target amplitude in radians")
