@@ -4,8 +4,6 @@
 
 CAPSTAN is a robotics project with a runnable single-joint simulation. The idea is to keep heavy motors close to the body and route torque to the legs through tensioned cables. The result is a project built around a compelling question: how much responsiveness can a leg retain when its transmission is designed for low reflected inertia and backdrivability?
 
-> **Software status:** This repository contains a single-joint simulation. Hardware documentation, a walking controller, CAD, and measured performance are not yet included. Simulation defaults are assumed values.
-
 ## The idea
 
 Each leg has hip, knee, and ankle joints. Motors mounted near the torso drive small capstans; paired cable paths transmit force to larger joint pulleys. An encoder at the motor and another at the joint would make it possible to study transmission deflection and detect disagreement. The long-term ambition is a compact biped that can balance, recover from disturbances, and move with an athletic gait.
