@@ -6,10 +6,17 @@ from capstan_biped.sim import simulate
 class ModelTests(unittest.TestCase):
     def test_ratio_and_torque(self):
         tx = Transmission()
-        self.assertAlmostEqual(tx.ratio, 5)
-        self.assertAlmostEqual(tx.motor_to_joint_torque(1), 4.25)
+        self.assertAlmostEqual(tx.ratio, 8)
+        self.assertAlmostEqual(tx.motor_to_joint_torque(1), 6.8)
         self.assertGreater(tx.torque_limit_nm, 0)
         self.assertLessEqual(tx.torque_limit_nm, 2 * tx.pretension_n * tx.joint_radius_m)
+    def test_anchoring_moves_the_limit_off_the_rope(self):
+        motor = Transmission().motor_to_joint_torque(Joint().motor_limit_nm)
+        self.assertLess(Transmission().torque_limit_nm, motor)
+        self.assertGreater(Transmission(anchored=True).torque_limit_nm, motor)
+    def test_working_tension_caps_torque(self):
+        tx = Transmission(anchored=True, pretension_n=400)
+        self.assertAlmostEqual(tx.torque_limit_nm, 2 * 100 * .08)
     def test_invalid_parameters(self):
         for kwargs in ({"drive_radius_m": 0}, {"efficiency": 1.1}, {"pretension_n": 500}):
             with self.assertRaises(ValueError): Transmission(**kwargs)

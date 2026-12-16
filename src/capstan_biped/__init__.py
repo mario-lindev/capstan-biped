@@ -1,2 +1,2 @@
-"""Capstan transmission and single-joint simulation."""
-__version__ = "0.1.0"
+"""Capstan rope-drive, joint, leg and planar biped simulation."""
+__version__ = "0.2.0"

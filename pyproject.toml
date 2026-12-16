@@ -4,10 +4,15 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "capstan-biped"
-version = "0.1.0"
-description = "A capstan-driven biped design and reproducible joint simulation"
+version = "0.2.0"
+description = "A rope-driven biped: joint, leg and walking simulation, with printable concept parts"
 requires-python = ">=3.10"
 license = {text = "MIT"}
+
+[project.optional-dependencies]
+sim = ["mujoco>=3.2", "numpy>=1.26"]
+cad = ["manifold3d>=3.0", "numpy>=1.26", "trimesh>=4.0", "networkx", "scipy"]
+media = ["mujoco>=3.2", "numpy>=1.26", "matplotlib>=3.8", "pillow", "fonttools", "brotli"]
 
 [project.scripts]
 capstan-biped = "capstan_biped.cli:main"
