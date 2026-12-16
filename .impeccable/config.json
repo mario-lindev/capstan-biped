@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "public/index.html"
+        ],
+        "createdAt": "2026-12-16T02:19:27.161Z",
+        "reason": "Claude decided: full-bleed sections, text is inset by .wrap; measured minimum 20px at 390, 820 and 1440 wide"
+      }
+    ]
+  }
+}

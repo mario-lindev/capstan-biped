@@ -10,3 +10,4 @@ cad/assembly/
 cad/details/
 media/build/
 upload/
+.impeccable/hook.cache.json
