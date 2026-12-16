@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" data-type="product">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAPSTAN, a walking robot driven by rope</title>
+<meta name="description" content="An open-source biped that moves its joints with 2 mm rope and printed drums. CAD, simulation, wiring and control code.">
+<meta name="theme-color" content="#14161a">
+<meta property="og:title" content="CAPSTAN, a walking robot driven by rope">
+<meta property="og:description" content="Open-source CAD, simulation, wiring and control code for a rope-driven biped.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/sofia-sans-extra-condensed-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="mark" href="#top" aria-label="CAPSTAN, top of page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15" cy="15" r="7.6"/><circle cx="4.6" cy="4.6" r="2.4"/><path d="M6.3 2.9 20.4 9.6M2.9 6.3 9.6 20.4"/></svg>CAPSTAN</a>
+  <nav aria-label="Main"><a href="#joint">Joint</a><a href="#rope">Hop test</a><a href="#electronics">Electronics</a><a href="#simulator">Simulator</a><a href="#build">Build</a></nav>
+  <a class="button small" href="https://github.com/mario-lindev/capstan-biped">View source</a>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <video id="hero-video" muted playsinline preload="auto" poster="/media/fast_walk-poster.webp" aria-label="Render of the robot walking through a workshop, following simulated motion"></video>
+  <div class="wrap">
+    <h1>A walking robot driven by rope</h1>
+    <p>Six joints, each turned by 2&nbsp;mm rope between two printed drums. No gearboxes. It walks at 0.31&nbsp;m/s in simulation, and the hardware is still to be built.</p>
+    <div class="actions"><a class="button" href="#simulator">Run the joint</a><button class="button quiet" id="replay" type="button">Replay the walk</button></div>
+  </div>
+</section>
+
+<section class="joint" id="joint">
+  <div class="stage">
+    <canvas id="explode" width="1400" height="1050" role="img" aria-label="Knee actuator coming apart into motor, drums, bearings and links"></canvas>
+    <div class="wrap">
+      <h2>One joint, two drums</h2>
+      <ol class="steps">
+        <li><h3>Motor</h3><p>An ODrive M8325s bolts flat to the thigh. Its 0.083&nbsp;N·m per amp is the only torque source.</p></li>
+        <li><h3>Small drum</h3><p>10&nbsp;mm radius, screwed to the rotor. The rope leaves here in both directions.</p></li>
+        <li><h3>Large drum</h3><p>80&nbsp;mm radius, bolted to the shank. Eight motor turns make one joint turn.</p></li>
+        <li><h3>Encoder</h3><p>A magnet on the axle reads the true joint angle, so software can see the rope stretch.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="rope" id="rope">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Landing is the hard part</h2>
+      <p>One leg hops 23&nbsp;mm on a rail. On every landing one side of the knee rope loses most of its 150&nbsp;N. If it ever reached zero, the joint would rattle.</p>
+    </div>
+    <figure class="hop">
+      <video id="hop-video" muted playsinline loop preload="none" poster="/media/hop-poster.webp" aria-label="Render of one leg hopping on a vertical rail"></video>
+      <div class="trace">
+        <div class="legend"><span class="tight">Tighter side</span><span class="loose">Looser side</span></div>
+        <div class="plot"><svg id="hop-plot" viewBox="0 0 640 400" preserveAspectRatio="none" role="img" aria-label="Knee rope tension over three seconds. The looser side drops to about 10 newtons on landing."></svg></div>
+        <div class="readout" aria-hidden="true"><b id="hop-now">150</b><span>N on the looser side</span></div>
+        <button class="button quiet" id="hop-toggle" type="button">Pause</button>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="electronics" id="electronics">
+  <div class="bay" id="bay">
+    <video id="bay-video" muted playsinline preload="none" poster="/media/bay-poster.webp" aria-label="Render of the body lid lifting off the electronics tray"></video>
+    <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <ul class="callouts" aria-label="Parts on the tray"></ul>
+  </div>
+  <div class="wrap">
+    <div class="intro">
+      <h2>Two buses for six motors</h2>
+      <p>Commands go out 500 times a second. One CAN bus would need 139% of its capacity, so each leg gets its own and runs at 69%.</p>
+      <div class="legend"><span class="tight">Right leg bus</span><span class="loose">Left leg bus</span></div>
+      <button class="button quiet" id="bay-replay" type="button">Lift the lid again</button>
+    </div>
+  </div>
+</section>
+
+<section class="sim" id="simulator">
+  <div class="scene">
+    <img src="/media/leg-still.webp" alt="" loading="lazy">
+    <canvas id="leg" role="img" aria-label="The knee actuator in 3D, moving with the simulation. Drag to look around it."></canvas>
+    <div class="tag tight" aria-hidden="true"><b>150</b> N</div><div class="tag loose" aria-hidden="true"><b>150</b> N</div>
+  </div>
+  <div class="wrap">
+    <form id="controls" novalidate>
+      <h2>Try to break the knee</h2>
+      <label><span>Rope pretension</span><output></output><input type="range" name="pretension" min="10" max="400" step="10" value="150" data-unit="N"></label>
+      <label><span>Load on the leg</span><output></output><input type="range" name="load" min="0" max="14" step="0.5" value="6" data-unit="N·m"></label>
+      <label><span>Swing</span><output></output><input type="range" name="amplitude" min="0" max="1" step="0.05" value="0.6" data-unit="rad"></label>
+      <label><span>Speed</span><output></output><input type="range" name="frequency" min="0" max="1.5" step="0.1" value="0.8" data-unit="Hz"></label>
+      <fieldset><legend>Rope ends</legend>
+        <label><input type="radio" name="ends" value="anchored" checked><span>Anchored</span></label>
+        <label><input type="radio" name="ends" value="free"><span>Friction only</span></label>
+        <i aria-hidden="true"></i>
+      </fieldset>
+      <div class="actions"><button class="button quiet" type="button" data-preset="slip">Make it slip</button><button class="button quiet" type="button" data-preset="slack">Make it slack</button></div>
+    </form>
+    <div class="result">
+      <p class="verdict" id="verdict" role="status">Running the model</p>
+      <dl><div><dt>Lowest rope tension</dt><dd id="r-low">-</dd></div><div><dt>Peak joint torque</dt><dd id="r-torque">-</dd></div><div><dt>Motor and joint disagree by</dt><dd id="r-slip">-</dd></div></dl>
+      <div class="plot"><svg id="plot" viewBox="0 0 520 260" preserveAspectRatio="none" role="img" aria-label="Tension on both sides of the rope over four seconds. Drag to move through time."></svg></div>
+      <div class="legend"><span class="tight">Back side</span><span class="loose">Front side</span><button class="button quiet" id="sim-toggle" type="button">Pause</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="build" id="build">
+  <img src="/media/plate.webp" width="1600" height="1000" loading="lazy" alt="Torso plate, thigh, shank, small drums and rope tensioners laid out on a print bed">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Print it, wire it, check it</h2>
+      <p>Every printed part fits a 330&nbsp;mm bed. Links are carbon-fibre nylon, soles are TPU.</p>
+    </div>
+    <ul class="files">
+      <li><a href="https://github.com/mario-lindev/capstan-biped/tree/main/cad/stl"><b>Printable parts</b><span>STL</span></a></li>
+      <li><a href="https://github.com/mario-lindev/capstan-biped/blob/main/cad/build_parts.py"><b>Parametric CAD</b><span>Python</span></a></li>
+      <li><a href="https://github.com/mario-lindev/capstan-biped/blob/main/src/capstan_biped/electronics.py"><b>Wiring list and CAN code</b><span>Python</span></a></li>
+      <li><a href="https://github.com/mario-lindev/capstan-biped/blob/main/docs/design.md"><b>Design notes</b><span>Text</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="plan" id="plan">
+  <img src="/media/side.webp" alt="" loading="lazy">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Nothing here is hardware yet</h2>
+      <p>The design weighs 8.65&nbsp;kg in CAD, over its 7&nbsp;kg target. Rope stiffness and creep are estimates until the first actuator is on a bench.</p>
+    </div>
+    <ol class="weeks">
+      <li style="--from:1;--left:26;--len:5"><div><b>One actuator</b><span>Weeks 1 to 5</span></div><i></i></li>
+      <li style="--from:6;--left:21;--len:5"><div><b>One leg on a rail</b><span>Weeks 6 to 10</span></div><i></i></li>
+      <li style="--from:11;--left:16;--len:8"><div><b>Two legs on a boom</b><span>Weeks 11 to 18</span></div><i></i></li>
+      <li style="--from:19;--left:8;--len:6"><div><b>Free walking</b><span>Weeks 19 to 24</span></div><i></i></li>
+      <li style="--from:25;--left:2;--len:2"><div><b>Release</b><span>Weeks 25 to 26</span></div><i></i></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><p>CAPSTAN is MIT licensed. Motion and numbers come from simulation; pictures are renders.</p><a href="https://github.com/mario-lindev/capstan-biped">GitHub</a><a href="#top">Back to top</a></div></footer>
+<script src="/vendor/gsap.min.js" defer></script><script src="/vendor/ScrollTrigger.min.js" defer></script><script src="/vendor/SplitText.min.js" defer></script>
+<script src="/site.js" type="module"></script>
+</body>
+</html>
