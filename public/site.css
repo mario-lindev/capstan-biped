@@ -214,6 +214,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   .weeks{background:none}.weeks li,.weeks li:last-child{grid-column:1/-1;grid-template-columns:repeat(26,1fr)}.weeks i,.weeks li:last-child i{grid-column:var(--from)/span var(--len)}
 }
 @media (max-width:640px){
+  .joint canvas{scale:1.4;translate:-15vw}
   body{font-size:17px}
   .hero .actions{display:grid;grid-template-columns:1fr 1fr}.hero .button{padding:0 10px}
   .scene{height:62svh}

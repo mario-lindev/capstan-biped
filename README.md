@@ -83,7 +83,7 @@ Once there is a bench rig, `capstan-biped bench log.csv` fits ratio, stiffness, 
 
 - `src/capstan_biped/`: `design` (dimensions, mass), `rope` (stretchy rope joint), `robot` and `gait` (MuJoCo legs and walking), `electronics` (CAN, power, wiring), `bench` (test rig data), `model` and `sim` (the original rigid joint)
 - `cad/`: `build_parts.py` makes the printable parts in `cad/stl/`, `build_details.py` makes look-alike motors and boards for renders only
-- `media/`: pictures, [film](media/15_film.mp4), [PDF brief](media/16_brief.pdf) and the scripts that make them
+- `media/`: pictures, the [PDF brief](media/16_brief.pdf) and the scripts that make them
 - `app.py`, `public/`: the website
 - `docs/`: [design notes](docs/design.md) and `results.json`
 
