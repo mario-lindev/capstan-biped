@@ -4,13 +4,15 @@ from math import exp, isfinite, pi
 
 @dataclass(frozen=True)
 class Transmission:
-    drive_radius_m: float = 0.012
-    joint_radius_m: float = 0.060
+    # Radii are to the rope centreline, which is what sets the ratio.
+    drive_radius_m: float = 0.010
+    joint_radius_m: float = 0.080
     efficiency: float = 0.85
     friction_coefficient: float = 0.15
     wrap_angle_rad: float = 3 * pi
     pretension_n: float = 150.0
     cable_limit_n: float = 500.0
+    anchored: bool = False  # rope ends fixed to the drums, so friction carries no load
 
     def __post_init__(self):
         vals = (self.drive_radius_m, self.joint_radius_m, self.efficiency,
@@ -29,14 +31,32 @@ class Transmission:
         return exp(self.friction_coefficient * self.wrap_angle_rad)
 
     @property
-    def torque_limit_nm(self):
-        # Two opposed cable spans, each initially at pretension. The tight side
-        # rises by dT while the slack side falls by dT. Enforce capstan friction,
-        # positive slack tension, and the chosen per-span tension limit.
+    def friction_limit_nm(self):
+        """Torque at which an unanchored rope starts to slip on the drive drum."""
         ratio = self.tension_ratio_limit
-        delta = min(self.pretension_n * (ratio - 1) / (ratio + 1),
-                    self.cable_limit_n - self.pretension_n)
-        return 2 * delta * self.joint_radius_m
+        return 2 * self.pretension_n * (ratio - 1) / (ratio + 1) * self.joint_radius_m
+
+    @property
+    def taut_limit_nm(self):
+        """Torque at which the slack span goes loose and the joint loses half its stiffness."""
+        return 2 * self.pretension_n * self.joint_radius_m
+
+    @property
+    def strength_limit_nm(self):
+        """Torque at which the tight span reaches the chosen working tension."""
+        rise = self.cable_limit_n - self.pretension_n
+        if rise <= self.pretension_n:
+            return 2 * rise * self.joint_radius_m
+        return self.cable_limit_n * self.joint_radius_m  # slack span already at zero
+
+    @property
+    def torque_limit_nm(self):
+        # Two opposed spans start at pretension; the tight side rises by dT while
+        # the slack side falls by dT. The joint must stay backlash-free (both
+        # spans taut) and below the working tension. Friction only matters when
+        # the rope ends are free to slip.
+        limit = min(self.taut_limit_nm, self.strength_limit_nm)
+        return limit if self.anchored else min(limit, self.friction_limit_nm)
 
     def motor_to_joint_torque(self, motor_torque_nm):
         return motor_torque_nm * self.ratio * self.efficiency

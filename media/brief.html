@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>CAPSTAN project brief</title>
+<style>
+@font-face{font-family:H;src:url(/fonts/sofia-sans-extra-condensed-latin.woff2);font-weight:1 1000}
+@font-face{font-family:B;src:url(/fonts/sofia-sans-latin.woff2);font-weight:1 1000}
+@page{size:1600px 900px;margin:0}*{box-sizing:border-box;margin:0}
+body{font:500 23px/1.45 B;color:#14161a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+section{position:relative;width:1600px;height:900px;overflow:hidden;break-after:page;background:#dfe0dd;padding:80px}
+section:last-child{break-after:auto}
+h1,h2{font:800 84px/.94 H;letter-spacing:-.005em}h1{font-size:150px}
+.dark{background:#101215;color:#f0f0ec}.blue{background:#1f5fe0;color:#fff}
+.bg{position:absolute;left:var(--x,420px);top:0;width:1600px;height:100%;object-fit:cover}.veil{position:absolute;inset:0;background:linear-gradient(90deg,#101215 var(--x,420px),#10121500 calc(var(--x,420px) + 330px))}.plain{display:flex;flex-direction:column;justify-content:space-between}.plain .two{margin-top:0}.plain p{font-size:27px}
+.on{position:relative}.col{width:560px}.col p{margin-top:26px}
+table{border-collapse:collapse;width:100%;margin-top:34px}td{padding:11px 0;border-bottom:1px solid #8886;vertical-align:top}td:last-child{text-align:right;font-weight:700;white-space:nowrap;padding-left:24px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:40px}.two img{width:100%;display:block}
+.card{background:#fff;border-radius:14px;padding:22px}
+</style>
+<section class="dark" style="--x:330px"><img class="bg" src="/brief/01_hero.jpg"><div class="veil"></div><div class="on col" style="width:640px;padding-top:150px"><h1>A walking robot driven by rope</h1><p>CAPSTAN is an open-source biped with six joints. Each one is turned by 2 mm Dyneema rope between two 3D-printed drums, in place of a gearbox. It walks in simulation. The hardware is still to be built.</p></div></section>
+<section class="dark" style="--x:470px"><img class="bg" src="/brief/03_joint.jpg"><div class="veil"></div><div class="on col"><h2>The joint</h2><table>
+<tr><td>Reduction</td><td>8:1, 10 mm to 80 mm drum</td></tr><tr><td>Rope</td><td>2 mm Dyneema, both ends anchored</td></tr><tr><td>Motor</td><td>ODrive M8325s</td></tr><tr><td>Controller</td><td>ODrive S1 on CAN</td></tr><tr><td>Position sensing</td><td>Encoder on motor and joint</td></tr><tr><td>Rope pretension</td><td>150 N, 250 N for drops</td></tr><tr><td>Thigh and shank</td><td>220 mm each</td></tr></table></div></section>
+<section style="background:#bfc0c0"><img class="bg" style="--x:260px" src="/brief/06_exploded.png"><div class="veil" style="--x:260px;background:linear-gradient(90deg,#bfc0c0 260px,#bfc0c000 560px)"></div><div class="on col" style="width:500px"><h2>Printed parts and bought parts</h2><p>Links, drums and body are printed in carbon-fibre nylon and fit a 330 mm bed. Soles are TPU. Motors, bearings, rope, screws and axles are bought.</p><p>All parts come from one parametric Python file. No two parts overlap at any joint angle. Strength has not been checked yet.</p></div></section>
+<section class="dark"><img class="bg" src="/brief/05_electronics.jpg"><div class="veil"></div><div class="on col"><h2>The electronics</h2><table>
+<tr><td>Computer</td><td>Raspberry Pi 5</td></tr><tr><td>Command rate</td><td>500 Hz per joint</td></tr><tr><td>CAN at 1 Mbit/s</td><td>One bus per leg, 69% full</td></tr><tr><td>All six on one bus</td><td>139%, does not fit</td></tr><tr><td>Power</td><td>Bench supply on the boom post</td></tr><tr><td>Emergency stop</td><td>On the robot and on the post</td></tr></table></div></section>
+<section class="plain"><h2>What the simulation says</h2><div class="two"><div class="card"><img src="/brief/10_drop_test_rope_tension.png"></div><div class="card"><img src="/brief/09_anchored_vs_free_rope.png"></div></div>
+<p style="max-width:1400px">At 0.31 m/s the highest joint torque is 10.4 N·m. A 23 mm hop leaves 9.8 N in the looser side of the knee rope. A 50 mm drop makes the rope go slack at 150 N of pretension and leaves 58 N at 250 N. With friction alone and 60 N of pretension the rope slips and the robot falls.</p></section>
+<section class="plain"><h2>What is left to prove</h2><div class="two" style="grid-template-columns:1.15fr 1fr"><div class="card"><img src="/brief/12_build_plan.png"></div><div><table style="margin-top:0">
+<tr><td>Mass in CAD, against a 7 kg target</td><td>8.65 kg</td></tr><tr><td>Rope stiffness and creep</td><td>Estimated</td></tr><tr><td>Strength of printed links</td><td>Not checked</td></tr><tr><td>Real motor friction and heat</td><td>Not measured</td></tr><tr><td>Walking without a boom</td><td>Not simulated</td></tr></table><p style="margin-top:28px">One actuator on a bench comes first. It answers the rope questions before any money goes into a second one.</p><p style="margin-top:22px;font-weight:700">github.com/mario-lindev/capstan-biped</p></div></div></section>
+</html>
